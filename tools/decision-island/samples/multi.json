@@ -1,0 +1,11 @@
+{"kind":"question","title":"Claude needs an answer","subtitle":"my-app","timeout":6,"sound":"",
+ "questions":[
+  {"question":"Which Decision Island improvement do you want next?","header":"Next step","multiSelect":false,"allowOther":true,
+   "options":[{"label":"Plan approval","description":"Show ExitPlanMode plan approval (Approve / Keep planning) in the popup too"},
+              {"label":"Follow active screen","description":"Show the popup on the screen you're using, not only the notch screen"},
+              {"label":"Idle ping","description":"Small popup when Claude finishes and is waiting for your next prompt"},
+              {"label":"Nothing, it's good","description":"Keep it as it is"}]},
+  {"question":"Which sounds should the popup play?","header":"Sound","multiSelect":true,"allowOther":true,
+   "options":[{"label":"Questions","description":"Play a sound when Claude asks a question"},
+              {"label":"Permissions","description":"Play a sound for permission prompts"},
+              {"label":"Silent","description":"Never play a sound"}]}]}

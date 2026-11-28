@@ -1,0 +1,21 @@
+{
+  "kind": "permission",
+  "title": "Permission needed",
+  "subtitle": "my-app",
+  "timeout": 120,
+  "sound": "Glass",
+  "questions": [
+    {
+      "question": "Allow Claude to run Bash?",
+      "header": "Bash",
+      "detail": "rm -rf node_modules && npm install",
+      "multiSelect": false,
+      "allowOther": false,
+      "options": [
+        { "label": "Allow", "description": "Run it this once" },
+        { "label": "Always allow", "description": "Add a rule so this is not asked again" },
+        { "label": "Deny", "description": "Block it and tell Claude" }
+      ]
+    }
+  ]
+}

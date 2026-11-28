@@ -1,0 +1,20 @@
+{
+  "kind": "question",
+  "title": "Claude needs an answer",
+  "subtitle": "my-app",
+  "timeout": 120,
+  "sound": "Glass",
+  "questions": [
+    {
+      "question": "Which database should the new service use?",
+      "header": "Database",
+      "allowOther": true,
+      "multiSelect": false,
+      "options": [
+        { "label": "PostgreSQL (Recommended)", "description": "Already used by the billing service" },
+        { "label": "SQLite", "description": "Zero setup, single file, fine for local tools" },
+        { "label": "DynamoDB", "description": "Serverless, matches the AWS stack" }
+      ]
+    }
+  ]
+}

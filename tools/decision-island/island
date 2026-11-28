@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Quick switches for Decision Island.
+
+  island                      show current settings
+  island on | off             turn every popup on / off
+  island sound on|off|toggle  all sounds
+  island sound <kind> on|off  kind = questions | permissions | ping
+  island ping on|off          "Claude finished" ping
+  island questions on|off     question popups
+  island permissions on|off   permission popups
+  island test                 show a sample ping now
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "hooks"))
+import island_lib as lib  # noqa: E402
+
+FEATURES = {"questions": "questions", "permissions": "permissions", "ping": "idle_ping"}
+
+
+def flag(value, current):
+    if value in ("on", "true", "1", "yes"):
+        return True
+    if value in ("off", "false", "0", "no"):
+        return False
+    if value == "toggle":
+        return not current
+    sys.exit(f"expected on / off / toggle, got {value!r}")
+
+
+def show(cfg):
+    s = cfg["sound"]
+    mark = lambda v: "on " if v else "off"  # noqa: E731
+    print("Decision Island")
+    print(f"  popups       {mark(cfg['enabled'])}")
+    print(f"  questions    {mark(cfg['questions'])}   sound {mark(s.get('questions'))}")
+    print(f"  permissions  {mark(cfg['permissions'])}   sound {mark(s.get('permissions'))}")
+    print(f"  ping         {mark(cfg['idle_ping'])}   sound {mark(s.get('idle_ping'))}")
+    print(f"  all sounds   {mark(s.get('enabled'))}   ({s.get('name') or 'no sound'})")
+
+
+def test_ping(cfg):
+    req = lib.base_request({}, cfg, "notice", "Claude finished", "idle_ping",
+                           timeout=cfg["ping_seconds"])
+    req["message"] = "This is what the ping looks like."
+    lib.show_ping(req)
+
+
+def main(args):
+    cfg = lib.load_config()
+    if not args:
+        return show(cfg)
+    cmd, rest = args[0], args[1:]
+    if cmd in ("on", "off"):
+        cfg["enabled"] = cmd == "on"
+    elif cmd == "sound" and len(rest) == 1:
+        cfg["sound"]["enabled"] = flag(rest[0], cfg["sound"]["enabled"])
+    elif cmd == "sound" and len(rest) == 2 and rest[0] in FEATURES:
+        key = FEATURES[rest[0]]
+        cfg["sound"][key] = flag(rest[1], cfg["sound"].get(key))
+        if cfg["sound"][key]:
+            cfg["sound"]["enabled"] = True
+    elif cmd in FEATURES and len(rest) == 1:
+        key = FEATURES[cmd]
+        cfg[key] = flag(rest[0], cfg[key])
+    elif cmd == "test":
+        return test_ping(cfg)
+    else:
+        sys.exit(__doc__)
+    lib.save_config(cfg)
+    show(cfg)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

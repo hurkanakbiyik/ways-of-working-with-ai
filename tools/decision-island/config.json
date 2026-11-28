@@ -1,0 +1,15 @@
+{
+  "enabled": true,
+  "idle_ping": true,
+  "permissions": true,
+  "ping_seconds": 6,
+  "questions": true,
+  "sound": {
+    "enabled": true,
+    "idle_ping": false,
+    "name": "Glass",
+    "permissions": true,
+    "questions": true
+  },
+  "timeout": 300
+}
