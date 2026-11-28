@@ -12,26 +12,34 @@ Everything here serves that rule: tools that bring the agent's questions to me, 
 
 ## How this repo works
 
-It is a monorepo. Each numbered folder is one learning, and every folder has the same four parts:
+It is a monorepo. Entries are grouped by kind, one folder per category. Each entry is one folder, and every entry has the same four parts in its README:
 
 1. **The problem.** What went wrong, or what kept bothering me.
 2. **What I built or changed.** The tool, hook, prompt or habit.
 3. **How to use it.** Install steps you can follow in a few minutes.
 4. **What I learned.** What worked, what didn't, and what I would do differently.
 
-Folders are added one at a time, as I learn.
+Entries are added one at a time, as I learn.
 
-## Learnings
+## Categories
 
-| # | Learning | What it is |
-|---|----------|------------|
-| 01 | Coming soon | A popup under the MacBook notch where agents ask their questions and wait for my answer |
+| Category | What belongs there | Entries |
+|----------|--------------------|---------|
+| [Skills](skills/) | Skills an agent can load for one kind of task | None yet |
+| [Plugins](plugins/) | Bundles of commands, hooks, skills or agents | None yet |
+| [Tools](tools/) | Programs and hooks that run next to an agent | [Decision Island](tools/decision-island/): the agent's questions and permission prompts as buttons under the MacBook notch |
+| [Harnesses](harnesses/) | Setups that run, supervise and check agents | None yet |
+| [Templates](templates/) | Files to copy and fill in | None yet |
 
 ## Using what is here
 
-Take anything you find useful. Each folder stands on its own, so you can copy one without the rest.
+Take anything you find useful. Each entry stands on its own, so you can copy one without the rest.
 
 If something does not work on your setup, open an issue and say what you ran and what happened.
+
+## Contributing
+
+Pull requests are welcome. Anybody can open one, and I review and merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add an entry.
 
 ## License
 
