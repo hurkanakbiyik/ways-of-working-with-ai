@@ -25,6 +25,8 @@ Anybody can open a pull request. The owner of this repo reviews every pull reque
 
 5. **List it.** Add the entry to the category `README.md` and to the table in the root `README.md`.
 
+6. **Add it to the full setup.** Add a row for the entry to the "Entries" table in [`SETUP.md`](SETUP.md): its category, what it installs, its requirements, whether it needs Orca, and the path to its README. The setup prompt reads that table, so an entry that is missing there is never installed. Do this in every pull request that adds an entry.
+
 ## Rules
 
 - **One entry per pull request.** Fixes to an existing entry are welcome as their own pull requests.

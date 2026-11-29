@@ -1,25 +1,35 @@
 # Ways of Working with AI
 
-Notes and tools from working with AI agents every day.
-
-Agents are fast. They also make a lot of decisions on your behalf, and most of them you never see. This repo is a running record of how I keep up with them and stay the one who decides.
-
-## The rule behind all of it
+Tools, setups and notes for working with AI coding agents, kept in one repository.
 
 **The agent asks. I decide.**
 
-Everything here serves that rule: tools that bring the agent's questions to me, habits that keep me up to date with what was built, and setups that make it hard for a decision to slip past without me.
+## About
 
-## How this repo works
+I am an engineer who has been building with LLMs for more than two years. This repository is where I keep what lets me run several agents at once and still make every decision that matters myself.
 
-It is a monorepo. Entries are grouped by kind, one folder per category. Each entry is one folder, and every entry has the same four parts in its README:
+The setup is opinionated. It is built on Claude Code, Orca and macOS, because those are the tools I use every day. You do not need the same stack. Copy any entry and adapt it to your own tools and style.
+
+## Start here
+
+**[Full setup](SETUP.md)** is the place to start. It has one prompt you paste into your coding agent. The agent checks the requirements, goes through every entry, explains what each one changes, and asks you before every install or settings change. You can skip any entry.
+
+## The rule behind all of it
+
+Agents are fast. They also make many decisions on your behalf, and most of them you never see.
+
+Everything here serves one rule: **the agent asks, and I decide.** That means tools that bring the agent's questions to me, habits that keep me up to date with what was built, and setups that make it hard for a decision to slip past without me.
+
+## How entries work
+
+Entries are grouped by kind, one folder per category. Each entry is one folder with a README in four parts:
 
 1. **The problem.** What went wrong, or what kept bothering me.
 2. **What I built or changed.** The tool, hook, prompt or habit.
-3. **How to use it.** Install steps you can follow in a few minutes.
-4. **What I learned.** What worked, what didn't, and what I would do differently.
+3. **How to use it.** Requirements and install steps you can follow in a few minutes.
+4. **What I learned.** What worked, what did not, and what I would do differently.
 
-Entries are added one at a time, as I learn.
+Each entry stands on its own, so you can copy one without the rest.
 
 ## Categories
 
@@ -31,15 +41,13 @@ Entries are added one at a time, as I learn.
 | [Harnesses](harnesses/) | Setups that run, supervise and check agents | None yet |
 | [Templates](templates/) | Files to copy and fill in | None yet |
 
-## Using what is here
+## Support
 
-Take anything you find useful. Each entry stands on its own, so you can copy one without the rest.
-
-If something does not work on your setup, open an issue and say what you ran and what happened.
+If something does not work on your setup, open an issue. Say what you ran, what you expected, and what happened.
 
 ## Contributing
 
-Pull requests are welcome. Anybody can open one, and I review and merge. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add an entry.
+Pull requests are welcome. Anybody can open one; the owner reviews and merges. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add an entry.
 
 ## License
 
