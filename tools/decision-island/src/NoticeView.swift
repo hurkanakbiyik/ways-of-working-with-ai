@@ -9,38 +9,37 @@ struct NoticeView: View {
             Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 18))
                 .foregroundStyle(islandAccent)
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 HStack(spacing: 6) {
                     Text(state.request.title ?? "Claude finished")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                     if let sub = state.request.subtitle, !sub.isEmpty {
                         Text("· \(sub)")
                             .font(.system(size: 12))
-                            .foregroundStyle(.white.opacity(0.5))
+                            .foregroundStyle(.secondary)
                             .lineLimit(1)
                     }
                 }
                 if let msg = state.request.message, !msg.isEmpty {
                     Text(msg)
                         .font(.system(size: 12))
-                        .foregroundStyle(.white.opacity(0.7))
+                        .foregroundStyle(.secondary)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack(spacing: 8) {
                     Text("Waiting for your next prompt")
                         .font(.system(size: 11))
-                        .foregroundStyle(.white.opacity(0.4))
+                        .foregroundStyle(.tertiary)
                     Spacer(minLength: 0)
                     Button(action: state.useTerminal) {
                         Label(state.focusLabel, systemImage: "arrow.up.forward.app")
                             .font(.system(size: 11, weight: .semibold))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 10).padding(.vertical, 4)
-                            .background(Capsule().fill(islandAccent))
                     }
-                    .buttonStyle(.plain)
+                    .modifier(PrimaryButton())
+                    .controlSize(.small)
                 }
                 .padding(.top, 2)
             }
@@ -54,20 +53,33 @@ struct NoticeView: View {
     }
 }
 
+/// A small round icon button. Not glass: it already sits on the glass card.
+struct IconButton: View {
+    let symbol: String
+    let label: String
+    let dimmed: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(dimmed ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.secondary))
+                .frame(width: 22, height: 22)
+                .background(Circle().fill(.quaternary))
+        }
+        .buttonStyle(.plain)
+        .help(label)
+        .accessibilityLabel(label)
+    }
+}
+
 /// ✕: close the ping without switching apps.
 struct CloseButton: View {
     @ObservedObject var state: IslandState
 
     var body: some View {
-        Button(action: state.dismiss) {
-            Image(systemName: "xmark")
-                .font(.system(size: 10, weight: .bold))
-                .foregroundStyle(.white.opacity(0.6))
-                .frame(width: 22, height: 22)
-                .background(Circle().fill(Color.white.opacity(0.08)))
-        }
-        .buttonStyle(.plain)
-        .help("Close")
+        IconButton(symbol: "xmark", label: "Close", dimmed: false, action: state.dismiss)
     }
 }
 
@@ -76,14 +88,8 @@ struct SoundButton: View {
     @ObservedObject var state: IslandState
 
     var body: some View {
-        Button(action: state.toggleSound) {
-            Image(systemName: state.soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill")
-                .font(.system(size: 12))
-                .foregroundStyle(.white.opacity(state.soundOn ? 0.7 : 0.4))
-                .frame(width: 22, height: 22)
-                .background(Circle().fill(Color.white.opacity(0.08)))
-        }
-        .buttonStyle(.plain)
-        .help(state.soundOn ? "Mute Decision Island sounds" : "Turn Decision Island sounds on")
+        IconButton(symbol: state.soundOn ? "speaker.wave.2.fill" : "speaker.slash.fill",
+                   label: state.soundOn ? "Mute Decision Island sounds" : "Turn Decision Island sounds on",
+                   dimmed: !state.soundOn, action: state.toggleSound)
     }
 }

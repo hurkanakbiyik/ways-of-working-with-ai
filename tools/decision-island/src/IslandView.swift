@@ -1,24 +1,22 @@
 import SwiftUI
 
-/// The black island that drops out of the notch. Shows one question per page.
+/// The glass card that drops down from the notch. Shows one question per page.
 struct IslandView: View {
     @ObservedObject var state: IslandState
-    let topInset: CGFloat
+
+    private var shown: Bool { state.visible }
+    private var scaled: Bool { !shown && !state.reduceMotion }
 
     var body: some View {
         content
-            .padding(.horizontal, 20)
-            .padding(.top, topInset + 10)
-            .padding(.bottom, state.request.isNotice ? 14 : 18)
+            .padding(IslandStyle.padding)
             .frame(width: state.request.isNotice ? 420 : 540, alignment: .leading)
-        .background(
-            UnevenRoundedRectangle(bottomLeadingRadius: 28, bottomTrailingRadius: 28)
-                .fill(Color.black)
-        )
-        .fixedSize(horizontal: false, vertical: true)
-        .scaleEffect(x: state.visible ? 1 : 0.35, y: state.visible ? 1 : 0.1, anchor: .top)
-        .opacity(state.visible ? 1 : 0)
-        .environment(\.colorScheme, .dark)
+            .modifier(IslandCard())
+            .fixedSize(horizontal: false, vertical: true)
+            .scaleEffect(x: scaled ? 0.6 : 1, y: scaled ? 0.3 : 1, anchor: .top)
+            .opacity(shown ? 1 : 0)
+            .padding(.horizontal, 24)      // room for the glass shadow
+            .padding(.bottom, 28)
     }
 
     @ViewBuilder private var content: some View {
@@ -39,24 +37,26 @@ struct IslandView: View {
         HStack(spacing: 8) {
             Image(systemName: state.isPermission ? "lock.shield.fill" : "sparkle")
                 .foregroundStyle(islandAccent)
+                .accessibilityHidden(true)
             Text(state.request.title ?? "Claude needs an answer")
                 .font(.system(size: 13, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             if let sub = state.request.subtitle, !sub.isEmpty {
                 Text("· \(sub)")
                     .font(.system(size: 12))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
             Spacer()
             if state.questions.count > 1 {
                 Text("\(state.page + 1) of \(state.questions.count)")
                     .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(.secondary)
             }
             Text("\(state.remaining)s")
                 .font(.system(size: 11, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(.tertiary)
+                .accessibilityLabel("\(state.remaining) seconds left")
             SoundButton(state: state)
         }
     }
@@ -67,10 +67,10 @@ struct IslandView: View {
                 HStack(spacing: 6) {
                     Image(systemName: "terminal")
                     Text(state.focusLabel.replacingOccurrences(of: "Go to", with: "Answer in"))
-                    Text("esc").font(.system(size: 10, design: .monospaced)).opacity(0.5)
+                    Text("esc").font(.system(size: 10, design: .monospaced)).foregroundStyle(.tertiary)
                 }
                 .font(.system(size: 12))
-                .foregroundStyle(.white.opacity(0.6))
+                .foregroundStyle(.secondary)
             }
             .buttonStyle(.plain)
             .keyboardShortcut(.cancelAction)
@@ -81,7 +81,7 @@ struct IslandView: View {
 
             if state.page > 0 {
                 Button(action: state.back) {
-                    Text("Back").font(.system(size: 12)).foregroundStyle(.white.opacity(0.7))
+                    Text("Back").font(.system(size: 12)).foregroundStyle(.secondary)
                 }
                 .buttonStyle(.plain)
             }
@@ -90,11 +90,9 @@ struct IslandView: View {
                 Button(action: state.primary) {
                     Text("\(state.primaryTitle)  ↩")
                         .font(.system(size: 12, weight: .semibold))
-                        .padding(.horizontal, 14).padding(.vertical, 6)
-                        .background(Capsule().fill(islandAccent.opacity(state.canAdvance ? 1 : 0.3)))
-                        .foregroundStyle(.white)
+                        .padding(.horizontal, 4)
                 }
-                .buttonStyle(.plain)
+                .modifier(PrimaryButton())
                 .disabled(!state.canAdvance)
                 .keyboardShortcut(.defaultAction)
             }
@@ -106,11 +104,12 @@ struct IslandView: View {
         HStack(spacing: 5) {
             ForEach(Array(state.questions.enumerated()), id: \.offset) { index, q in
                 Circle()
-                    .fill(state.answer(for: q) != nil ? islandAccent : Color.white.opacity(0.2))
+                    .fill(state.answer(for: q) != nil ? AnyShapeStyle(islandAccent) : AnyShapeStyle(.quaternary))
                     .frame(width: 6, height: 6)
-                    .overlay(Circle().stroke(.white.opacity(index == state.page ? 0.9 : 0), lineWidth: 1)
+                    .overlay(Circle().stroke(.primary.opacity(index == state.page ? 0.8 : 0), lineWidth: 1)
                         .frame(width: 9, height: 9))
             }
         }
+        .accessibilityLabel("Question \(state.page + 1) of \(state.questions.count)")
     }
 }

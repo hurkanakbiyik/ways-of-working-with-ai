@@ -1,0 +1,9 @@
+{
+  "kind": "notice",
+  "title": "Claude finished",
+  "subtitle": "my-app",
+  "timeout": 6,
+  "sound": "",
+  "message": "Added the settings page and its tests. All 42 tests pass.",
+  "questions": []
+}

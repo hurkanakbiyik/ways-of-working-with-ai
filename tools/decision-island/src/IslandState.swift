@@ -1,7 +1,5 @@
 import SwiftUI
 
-let islandAccent = Color(red: 0.85, green: 0.47, blue: 0.34) // Claude orange
-
 /// Holds selections, the current page, the countdown and the final answer.
 /// Questions are shown one per page so the island always fits the screen.
 @MainActor
@@ -14,6 +12,8 @@ final class IslandState: ObservableObject {
     @Published var remaining: Int
     @Published var visible = false
     @Published var soundOn: Bool
+    /// Fade only, no scaling, when Reduce Motion is on.
+    let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
     var onFinish: ((IslandResponse) -> Void)?
     private var done = false
 

@@ -1,15 +1,12 @@
 # Decision Island
 
-When a Claude Code agent asks a question or needs a permission, buttons appear under the MacBook notch. I pick one, and the answer goes straight back to the agent. A short ping shows when the agent has finished.
+Decision Island brings a Claude Code agent's questions and permission prompts to the top of your screen, just below the MacBook notch. You pick an answer and it goes straight back to the agent. A short ping tells you when an agent has finished.
 
-<!-- DEMO GIF PLACEHOLDER: add a screen recording here, for example ![Decision Island demo](demo.gif) -->
-> **Demo GIF: coming soon.**
+![Decision Island: a question, a permission and the finished ping](demo.gif)
 
 ## The problem
 
-Claude Code asks its questions and permission prompts in the terminal where it runs. The agent stops and waits until the prompt is answered. If that terminal is in another tab or behind another window, I do not see the prompt, and the agent waits.
-
-I wanted the question to come to me, wherever I am on the screen, without giving up the terminal prompt when I want it.
+I was building a product with several agents running at once. The agents needed answers from me, and I kept going through Orca, agent by agent, to find out which one was waiting.
 
 ## What I built
 
@@ -19,6 +16,7 @@ A small macOS popup and a Claude Code hook.
 - **Permissions.** When Claude Code needs a permission, the popup shows the tool, the command or file, and three buttons: Allow, Always allow (only when Claude Code suggests a rule), and Deny.
 - **Finished ping.** When the agent stops, a small notice shows the first line of its last reply and closes itself after a few seconds.
 - **Go to the terminal.** Every popup has a button that brings the right terminal tab to the front. This works by tab in Orca, iTerm2 and Terminal. For VS Code, Warp and Ghostty it brings the app to the front.
+- **Design.** On macOS 26 and later the popup uses the system Liquid Glass material. On macOS 14 and 15 it uses the standard popover material. It follows the light or dark appearance of the system and sits centered just below the notch or menu bar.
 
 How it fits together:
 
@@ -42,7 +40,8 @@ If the popup times out, fails, or I click "Answer in terminal", the hook prints 
 - The Swift compiler (`swiftc`), from Xcode or the Xcode Command Line Tools (`xcode-select --install`).
 - Python 3 (`python3` on your `PATH`). The hooks use only the standard library.
 - Claude Code, with hooks enabled.
-- A notch is not needed. On a Mac with a notch the popup drops out of the notch. On other screens it shows at the top center of the main screen.
+- A notch is not needed. On a Mac with a notch the popup drops down just below the notch. On other screens it shows at the top center of the main screen, below the menu bar.
+- Liquid Glass needs macOS 26 or later. Older versions get the standard material.
 
 ### Install
 
@@ -69,6 +68,7 @@ Start a new Claude Code session afterwards so it loads the hooks.
 ~/.claude/decision-island/island test          # shows a sample ping
 ~/.claude/decision-island/build.sh demo        # builds, then shows a sample question
 ~/.claude/decision-island/build.sh demo-perm   # builds, then shows a sample permission
+~/.claude/decision-island/build.sh demo-ping   # builds, then shows a sample finished ping
 ```
 
 In a popup: press `1` to `9` to pick an option, `Return` to submit, `Esc` to answer in the terminal.
@@ -95,6 +95,11 @@ The hook also does nothing when:
 - `DECISION_ISLAND=0` is set in the environment,
 - the session runs over SSH (`SSH_CONNECTION` is set),
 - the binary has not been built.
+
+Two variables change the look, for testing:
+
+- `DECISION_ISLAND_APPEARANCE=light` or `dark` forces one appearance instead of following the system.
+- `DECISION_ISLAND_CLASSIC=1` shows the pre-macOS 26 material on a newer Mac.
 
 ### Uninstall
 
@@ -151,8 +156,12 @@ The hook timeout (900 seconds) is longer than the popup timeout (300 seconds by 
 
 ## What I learned
 
-- **Fall back to the terminal, always.** Every path that is not a clear answer prints nothing: timeout, error, a missing binary, or "Answer in terminal". Claude Code then shows its own prompt. The popup can never block a session.
-- **One popup at a time.** Several sessions can ask at once. A file lock makes them wait in line, so two popups never cover each other. A question also closes any ping that is still on screen.
-- **No background process.** Each hook starts the popup, and the popup exits when it is done. Nothing keeps running between prompts.
-- **Jump to the right tab.** An answer is not always enough. Sometimes I want to read the full context first, so every popup can take me to the exact terminal tab of that session.
-- **Leave some prompts to Claude Code.** Plan approval (`ExitPlanMode`) keeps its own prompt in the terminal, so the hook does not show it as a permission popup.
+Now I do my own work, and the agents summon me when a decision is needed. Nobody is stuck waiting on the process. It feels like working with a junior engineer who comes to you when they need a decision.
+
+How the design supports that:
+
+- **It always falls back to the terminal.** Every path that is not a clear answer prints nothing: timeout, error, a missing binary, or "Answer in terminal". Claude Code then shows its own prompt, so the popup cannot block a session.
+- **One popup at a time.** When several sessions ask at once, a file lock makes them wait in line, so two popups never cover each other. A question also closes any ping that is still on screen.
+- **No background process.** Each hook starts the popup, and the popup exits when it is done. Nothing runs between prompts.
+- **It jumps to the right tab.** Every popup can bring the terminal tab of its own session to the front.
+- **Plan approval stays in the terminal.** The hook does not show `ExitPlanMode` as a permission popup.

@@ -9,25 +9,26 @@ struct QuestionBlock: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let header = q.header, !header.isEmpty {
-                Text(header.uppercased())
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(islandAccent)
-                    .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Capsule().fill(islandAccent.opacity(0.18)))
+                Text(header)
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 8).padding(.vertical, 2)
+                    .background(Capsule().fill(islandAccent.opacity(0.28)))
             }
             Text(q.question)
                 .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .lineLimit(5)
                 .fixedSize(horizontal: false, vertical: true)
             if let detail = q.detail, !detail.isEmpty {
                 Text(detail)
                     .font(.system(size: 12, design: .monospaced))
-                    .foregroundStyle(.white.opacity(0.85))
+                    .foregroundStyle(.primary)
                     .lineLimit(8)
                     .padding(8)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(RoundedRectangle(cornerRadius: 8).fill(Color.white.opacity(0.07)))
+                    .background(RoundedRectangle(cornerRadius: IslandStyle.innerRadius, style: .continuous)
+                        .fill(.quinary))
             }
             ForEach(Array(q.options.enumerated()), id: \.offset) { index, option in
                 OptionButton(
@@ -50,10 +51,12 @@ struct QuestionBlock: View {
             ))
             .textFieldStyle(.plain)
             .font(.system(size: 13))
-            .foregroundStyle(.white)
+            .foregroundStyle(.primary)
             .padding(.horizontal, 10).padding(.vertical, 8)
-            .background(RoundedRectangle(cornerRadius: 10).fill(Color.white.opacity(0.10)))
-            .overlay(RoundedRectangle(cornerRadius: 10).stroke(islandAccent, lineWidth: 1))
+            .background(RoundedRectangle(cornerRadius: IslandStyle.innerRadius, style: .continuous)
+                .fill(.quinary))
+            .overlay(RoundedRectangle(cornerRadius: IslandStyle.innerRadius, style: .continuous)
+                .stroke(islandAccent, lineWidth: 1))
             .focused($otherFocused)
             .onAppear { otherFocused = true }
             .onSubmit { state.submit() }
@@ -61,7 +64,7 @@ struct QuestionBlock: View {
             Button { state.toggleOther(q) } label: {
                 Label("Other…", systemImage: "pencil")
                     .font(.system(size: 12))
-                    .foregroundStyle(.white.opacity(0.6))
+                    .foregroundStyle(.secondary)
                     .padding(.horizontal, 10).padding(.vertical, 4)
             }
             .buttonStyle(.plain)
@@ -85,16 +88,16 @@ struct OptionButton: View {
                 Text("\(index)")
                     .font(.system(size: 11, weight: .bold, design: .rounded))
                     .frame(width: 20, height: 20)
-                    .background(Circle().fill(selected ? islandAccent : Color.white.opacity(0.12)))
-                    .foregroundStyle(.white)
+                    .background(Circle().fill(selected ? AnyShapeStyle(islandAccent) : AnyShapeStyle(.quaternary)))
+                    .foregroundStyle(selected ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
                 VStack(alignment: .leading, spacing: 2) {
                     Text(option.label)
                         .font(.system(size: 13, weight: .medium))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                     if let d = option.description, !d.isEmpty {
                         Text(d)
                             .font(.system(size: 11))
-                            .foregroundStyle(.white.opacity(0.55))
+                            .foregroundStyle(.secondary)
                             .lineLimit(3)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -102,20 +105,26 @@ struct OptionButton: View {
                 Spacer(minLength: 0)
                 if multi {
                     Image(systemName: selected ? "checkmark.square.fill" : "square")
-                        .foregroundStyle(selected ? islandAccent : .white.opacity(0.4))
+                        .foregroundStyle(selected ? AnyShapeStyle(islandAccent) : AnyShapeStyle(.tertiary))
                 }
             }
             .padding(.horizontal, 10).padding(.vertical, 8)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 10)
-                .fill(Color.white.opacity(selected ? 0.16 : (hover ? 0.10 : 0.05))))
-            .overlay(RoundedRectangle(cornerRadius: 10)
+            .background(RoundedRectangle(cornerRadius: IslandStyle.innerRadius, style: .continuous)
+                .fill(rowFill))
+            .overlay(RoundedRectangle(cornerRadius: IslandStyle.innerRadius, style: .continuous)
                 .stroke(selected ? islandAccent : .clear, lineWidth: 1))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .onHover { hover = $0 }
         .modifier(NumberShortcut(number: shortcut))
+    }
+
+    /// Selected rows take a light accent tint; others a quiet system fill.
+    private var rowFill: AnyShapeStyle {
+        if selected { return AnyShapeStyle(islandAccent.opacity(0.16)) }
+        return hover ? AnyShapeStyle(.quaternary) : AnyShapeStyle(.quinary)
     }
 }
 

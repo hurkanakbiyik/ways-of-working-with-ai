@@ -15,6 +15,7 @@ enum Island {
     static func start(_ request: IslandRequest) {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)   // no Dock icon, no menu bar takeover
+        IslandStyle.applyAppearance(to: app)
 
         let state = IslandState(request: request)
         let controller = IslandController(state: state)

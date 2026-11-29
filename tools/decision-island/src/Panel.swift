@@ -21,8 +21,7 @@ final class IslandController {
     init(state: IslandState) {
         self.state = state
         screen = Self.pickScreen()
-        let notch = screen.safeAreaInsets.top          // 0 on screens without a notch
-        host = NSHostingView(rootView: IslandView(state: state, topInset: notch > 0 ? notch : 6))
+        host = NSHostingView(rootView: IslandView(state: state))
         host.sizingOptions = [.intrinsicContentSize]   // gives a real fittingSize, no window constraints
         panel = IslandPanel(
             contentRect: NSRect(x: 0, y: 0, width: 540, height: 300),
@@ -32,7 +31,7 @@ final class IslandController {
         )
         panel.isOpaque = false
         panel.backgroundColor = .clear
-        panel.hasShadow = true
+        panel.hasShadow = false                        // the card draws its own shadow
         panel.isMovable = false
         panel.level = NSWindow.Level(rawValue: NSWindow.Level.mainMenu.rawValue + 3)
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
@@ -49,15 +48,23 @@ final class IslandController {
         NSScreen.screens.first { $0.safeAreaInsets.top > 0 } ?? NSScreen.main ?? NSScreen.screens[0]
     }
 
-    /// Size the panel to the island's natural size, glued to the top-center,
-    /// never taller than the screen.
+    /// Height of the strip at the top that the card must not cover:
+    /// the notch, or the menu bar on screens without one.
+    static func topInset(of screen: NSScreen) -> CGFloat {
+        let menuBar = screen.frame.maxY - screen.visibleFrame.maxY
+        return max(screen.safeAreaInsets.top, menuBar)
+    }
+
+    /// Size the panel to the island's natural size, centered just below the
+    /// notch, never taller than the screen.
     private func fit() {
         host.layoutSubtreeIfNeeded()
         let size = host.fittingSize
         guard size.width > 0, size.height > 0 else { return }
         let f = screen.frame
-        let height = min(size.height, f.height - 20)
-        let rect = NSRect(x: f.midX - size.width / 2, y: f.maxY - height,
+        let top = f.maxY - Self.topInset(of: screen) - IslandStyle.gapBelowNotch
+        let height = min(size.height, top - f.minY - 20)
+        let rect = NSRect(x: f.midX - size.width / 2, y: top - height,
                           width: size.width, height: height)
         if rect != panel.frame { panel.setFrame(rect, display: true) }
     }
