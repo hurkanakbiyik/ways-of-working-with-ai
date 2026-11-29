@@ -6,7 +6,7 @@ Decision Island brings a Claude Code agent's questions and permission prompts to
 
 ## The problem
 
-I was building a product with several agents running at once. The agents needed answers from me, and I kept going through Orca, agent by agent, to find out which one was waiting.
+I was building MyFuture Finance, an AI accountant, with several agents running at once. The agents needed answers from me, and I kept going through Orca, agent by agent, to find out which one was waiting.
 
 ## What I built
 
