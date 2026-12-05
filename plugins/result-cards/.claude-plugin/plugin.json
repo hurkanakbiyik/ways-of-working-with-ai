@@ -1,0 +1,14 @@
+{
+  "name": "result-cards",
+  "version": "0.1.0",
+  "description": "Ends every finished task with a summary card (what is done, what is missing, what actions to do) and draws it in the terminal as three colored boxes",
+  "author": {
+    "name": "ways-of-working-with-ai contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "output-style",
+    "mod",
+    "summary"
+  ]
+}

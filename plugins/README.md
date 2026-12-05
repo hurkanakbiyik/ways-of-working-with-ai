@@ -8,4 +8,4 @@ To set up every entry at once, start with [Full setup](../SETUP.md).
 
 ## Entries
 
-None yet.
+- [Result Cards](result-cards/): every finished reply ends with what is done, what is missing and what actions to do, drawn as three colored boxes in the terminal.

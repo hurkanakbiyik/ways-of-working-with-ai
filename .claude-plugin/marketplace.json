@@ -1,0 +1,15 @@
+{
+  "name": "ways-of-working-with-ai",
+  "description": "Plugins from the Ways of Working with AI repository",
+  "owner": {
+    "name": "ways-of-working-with-ai contributors"
+  },
+  "plugins": [
+    {
+      "name": "result-cards",
+      "source": "./plugins/result-cards",
+      "description": "Ends every finished task with a summary card and draws it in the terminal as three colored boxes",
+      "category": "productivity"
+    }
+  ]
+}
