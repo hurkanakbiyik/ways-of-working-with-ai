@@ -35,7 +35,7 @@ Each entry stands on its own, so you can copy one without the rest.
 
 | Category | What belongs there | Entries |
 |----------|--------------------|---------|
-| [Skills](skills/) | Skills an agent can load for one kind of task | None yet |
+| [Skills](skills/) | Skills an agent can load for one kind of task | [Product Spec](skills/product-spec/): interviews you from an idea to a product spec engineers can build from, audits any spec, PRD or user story, and checks if it is ready for engineering |
 | [Plugins](plugins/) | Bundles of commands, hooks, skills or agents | [Result Cards](plugins/result-cards/): every finished reply ends with what is done, what is missing and what actions to do, drawn as three colored boxes in the terminal |
 | [Tools](tools/) | Programs and hooks that run next to an agent | [Decision Island](tools/decision-island/): the agent's questions and permission prompts as buttons under the MacBook notch |
 | [Harnesses](harnesses/) | Setups that run, supervise and check agents | None yet |

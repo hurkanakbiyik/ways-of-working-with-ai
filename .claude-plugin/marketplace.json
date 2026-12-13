@@ -10,6 +10,15 @@
       "source": "./plugins/result-cards",
       "description": "Ends every finished task with a summary card and draws it in the terminal as three colored boxes",
       "category": "productivity"
+    },
+    {
+      "name": "product-spec",
+      "source": "./skills/product-spec",
+      "description": "Interviews you into a product spec engineers can build from, audits any spec, PRD or user story, and checks if it is ready for engineering",
+      "category": "productivity",
+      "skills": [
+        "."
+      ]
     }
   ]
 }

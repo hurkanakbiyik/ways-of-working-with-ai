@@ -51,6 +51,7 @@ Every entry in the repository is listed here. The prompt above reads this table,
 |-------|----------|------------------|--------------|------------|--------|
 | Decision Island | Tools | Builds a small popup app from source into `~/.claude/decision-island`, adds three hooks to `~/.claude/settings.json` (with a backup), and adds the `/island` command to `~/.claude/commands` | macOS 14 or later, Apple Silicon, Swift compiler (`swiftc`), Python 3, Claude Code | No. Orca is one of the terminals it can bring to the front, along with Terminal, iTerm2, VS Code, Warp and Ghostty | [tools/decision-island/README.md](tools/decision-island/README.md) |
 | Result Cards | Plugins | Installs the `result-cards` plugin with `claude plugin install`, which also adds this repository as a plugin marketplace in your user settings. The plugin adds an output style, which you turn on with `/output-style result-cards:Result Cards`, and a mod that draws the card in the terminal | Claude Code v2.1.292 or later | No | [plugins/result-cards/README.md](plugins/result-cards/README.md) |
+| Product Spec | Skills | Installs the `product-spec` skill with `claude plugin install`, which also adds this repository as a plugin marketplace in your user settings. Or copy the folder to `~/.claude/skills/product-spec`. The plugin holds only the skill: no hooks, commands or output styles | Claude Code | No | [skills/product-spec/README.md](skills/product-spec/README.md) |
 
 ## Keeping this page up to date
 

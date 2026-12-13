@@ -8,4 +8,4 @@ To set up every entry at once, start with [Full setup](../SETUP.md).
 
 ## Entries
 
-None yet.
+- [Product Spec](product-spec/): interviews you from an idea to a product spec engineers can build from, audits any spec, PRD or user story, and checks if it is ready for engineering.
