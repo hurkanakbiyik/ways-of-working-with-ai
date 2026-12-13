@@ -83,19 +83,20 @@ To use it in one project only, and share it with your team, copy it to `.claude/
 
 ### Install in the Claude desktop or web app
 
-These steps come from [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
+These steps come from [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) and [How to create custom skills](https://support.claude.com/en/articles/12512198-creating-custom-skills).
 
-1. Turn on code execution. On Free, Pro, Max and Ultra plans: **Settings > Capabilities**, then **Code execution and file creation**. On Team and Enterprise plans, an owner controls skills and code execution in the organization settings.
-2. Zip the skill folder:
+1. Turn on code execution. On Free, Pro, Max and Ultra plans, go to **Settings > Capabilities** and make sure **Code execution and file creation** is on. In the updated Settings layout it is called **Create and edit files**. On Team and Enterprise plans, an owner goes to **Organization settings > Plugins & skills**, clicks the **Policy** tab, and makes sure **Cloud code execution and file creation** and **Skills** are both on.
+2. Zip the skill folder. The folder name must match the skill name, `product-spec`, and the zip must hold that folder as its root, not the files directly. This command does both:
 
    ```sh
    cd ways-of-working-with-ai/skills
    zip -r product-spec.zip product-spec
    ```
 
-3. Open **Customize > Skills**, click **+**, then **+ Create skill**, then **Upload a skill**, and upload the zip file.
+3. Click **Plugins** in the sidebar, or go to [claude.ai/plugins](https://claude.ai/plugins). Click **Add**, then select **Upload plugin**. Upload the zip file. The skill appears under **Your plugins**.
+4. If you still see **Customize** in your sidebar, go to **Customize > Skills** instead, click the **+** button, click **+ Create skill**, then select **Upload a skill**.
 
-The skill's frontmatter uses only `name` and `description`, which uploads accept.
+The skill's frontmatter uses only `name` and `description`, which uploads accept. The name is under the 64-character limit and the description under the 200-character limit.
 
 ### Use it
 
@@ -110,11 +111,11 @@ To call it directly, type `/product-spec` (or `/product-spec:product-spec` when 
 
 ## What I learned
 
-I tested the skill in a temporary project with `claude -p`, Claude Code's non-interactive mode.
+The skill was tested in a temporary project with `claude -p`, Claude Code's non-interactive mode.
 
 - **The audit is specific.** On a deliberately weak 20-line PRD, it rated none of the 11 must-have areas Clear, quoted 10 weak passages with a question for each, and listed 14 things an engineer would have to guess, such as whether the named technologies were required or only suggested.
 - **The first interview guessed.** It filled the Author field with the account name on the machine instead of asking. That is the kind of guess the skill is meant to stop. The skill now asks for the author's name or role, and the next run did.
-- **The ready check found gaps in my own example.** It found five, including a retention period stated two different ways and a role that could do something no requirement described. After the fixes, the example passed. The last run still listed four small questions that do not block. An audit always finds something; the ready check only blocks on the must-have sections.
+- **The ready check found gaps in the example.** It found five, including a retention period stated two different ways and a role that could do something no requirement described. After the fixes, the example passed. The last run still listed four small questions that do not block. An audit always finds something; the ready check only blocks on the must-have sections.
 
 ## Credits
 

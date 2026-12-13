@@ -1,6 +1,6 @@
 ---
 name: product-spec
-description: Write, finish, review or audit a product spec, PRD, feature requirement or user story so engineers and coding agents do not have to guess. Use when someone has a product idea to turn into a spec, wants to finish a half-written spec, asks whether a spec, PRD, requirement or user story is ready for engineering, or receives a vague requirement and needs the questions that would fix it. Interviews the author one question at a time, refuses vague answers, marks gaps as NEEDS CLARIFICATION with an owner, and keeps technical design out of the spec.
+description: Write, finish, review or audit a product spec, PRD, requirement or user story, and check if it is ready for engineering. Asks one question at a time and marks gaps instead of guessing.
 ---
 
 # Product Spec
@@ -40,7 +40,7 @@ Goal: from an idea to a finished spec, without losing work.
    - One line that starts with "Why an engineer needs this:".
 5. After each answer, check it against the weak-answer rules below. If it passes, write it into the spec file right away, in the person's words, edited only for clarity. Save the file after every answer.
 6. If an answer is weak, say what is missing and why, then ask again in a sharper form. Two attempts per question. After the second, write `[NEEDS CLARIFICATION: <question> (owner: <name>)]` in the spec, ask who owns the answer, and move on.
-7. When a technical idea comes up ("use a queue", "store it in Postgres", "build it in React"), thank the person, add it to "Notes for Engineering", and bring the question back to what the user needs.
+7. When a technical idea comes up ("use a queue", "store it in Postgres", "build it in React"), add it to "Notes for Engineering" and bring the question back to what the user needs.
 8. When a `[NEEDS CLARIFICATION]` gets answered, replace the marker and add a row to the Decision Log: the date, the question, the decision and who decided.
 9. End the session with the summary described in "End every session".
 

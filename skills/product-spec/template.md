@@ -1,6 +1,6 @@
 # [Feature / Initiative Name]: Product Spec
 
-> **For the product team filling this out:** write the *what* and the *why*. Leave the *how* (architecture, frameworks, APIs) to engineering; it goes in a separate solution document once this spec is approved. Where you're not sure, write `[NEEDS CLARIFICATION: your question]` instead of guessing. An unanswered question here is cheap. A wrong assumption an engineer or agent builds on top of is not.
+> **For the product team filling this out:** write the *what* and the *why*. Leave the *how* (architecture, frameworks, APIs) to engineering; it goes in an engineering RFC once this spec is approved. Where you're not sure, write `[NEEDS CLARIFICATION: your question]` instead of guessing. An unanswered question here is cheap. A wrong assumption an engineer or agent builds on top of is not.
 
 **Author:**
 **Date:**
