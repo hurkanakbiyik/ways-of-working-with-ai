@@ -22,12 +22,9 @@ Everything here serves one rule: **the agent asks, and I decide.** That means to
 
 ## The way of working
 
-How an idea becomes a release, one layer at a time. A team approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
+How an idea becomes a release, one layer at a time. An idea can be a feature request, a bug, a question or a spike. Epic-sized work gets a product spec, an engineering RFC, and a work split into chunks; smaller work goes straight to the split. Only the product spec is available now. A team approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/way-of-working-dark.svg">
-  <img src="assets/way-of-working-light.svg" width="420" alt="Idea, then Product spec (available now), which loops with Engineering solutions (coming soon) until product and engineering agree, then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
-</picture>
+<img src="assets/way-of-working.svg" width="420" alt="An idea is a feature request, a bug, a question or a spike. An epic-sized idea goes to Product spec (available now), which goes back and forth with Engineering solutions (coming soon) until product and engineering agree. An architecture change in a solution leads to an ADR (coming soon). The agreed solution goes to Work split (coming soon). A design change found in the work split goes back to a new RFC. The work split and an ADR both send new items back to the start. An idea smaller than an epic skips straight to the work split. Then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
 
 ## How entries work
 
