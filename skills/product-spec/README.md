@@ -2,7 +2,9 @@
 
 A skill that helps product people write a product spec engineers and coding agents can build from without guessing. It interviews you from an idea to a finished spec, audits any spec, PRD or user story you give it, and tells you whether a spec is ready for engineering.
 
-It is the first layer of the [way of working](../../WAY-OF-WORKING.md): the spec says what and why, and engineering answers with the how.
+It works at epic level. A spec covers one whole idea, a big piece of work that agents and engineers can deliver from, not one task. It still works on a single user story. For work smaller than an epic (a bug, a small feature or a spike), a full spec may be more than it needs. The interview says so early and lets you choose a short spec or an audit of the story. A skill that splits work into smaller pieces is planned.
+
+It is the product spec layer of the [way of working](../../WAY-OF-WORKING.md): the spec says what and why, and engineering answers with the how.
 
 ## The problem
 
