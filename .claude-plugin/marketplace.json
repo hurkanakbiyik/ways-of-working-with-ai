@@ -14,7 +14,7 @@
     {
       "name": "product-spec",
       "source": "./skills/product-spec",
-      "description": "Interviews you into a product spec engineers can build from, audits any spec, PRD or user story, and checks if it is ready for engineering",
+      "description": "Interviews you into a product spec for an epic that engineers and agents can build from, audits any spec, PRD or user story, and checks if it is ready for engineering",
       "category": "productivity",
       "skills": [
         "."
