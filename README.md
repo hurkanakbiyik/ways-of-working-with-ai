@@ -22,11 +22,11 @@ Everything here serves one rule: **the agent asks, and I decide.** That means to
 
 ## The way of working
 
-How an idea becomes a release, one layer at a time. A person approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
+How an idea becomes a release, one layer at a time. A team approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/way-of-working-dark.svg">
-  <img src="assets/way-of-working-light.svg" width="420" alt="Idea, then Product spec (available now), which loops with Engineering solutions (coming soon) until product and engineering agree, then a step marked with a question mark (coming soon), then Deployment. A person approves every move to the next layer.">
+  <img src="assets/way-of-working-light.svg" width="420" alt="Idea, then Product spec (available now), which loops with Engineering solutions (coming soon) until product and engineering agree, then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
 </picture>
 
 ## How entries work
