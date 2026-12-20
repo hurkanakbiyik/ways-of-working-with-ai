@@ -98,7 +98,7 @@ These steps come from [Use skills in Claude](https://support.claude.com/en/artic
 3. Click **Plugins** in the sidebar, or go to [claude.ai/plugins](https://claude.ai/plugins). Click **Add**, then select **Upload plugin**. Upload the zip file. The skill appears under **Your plugins**.
 4. If you still see **Customize** in your sidebar, go to **Customize > Skills** instead, click the **+** button, click **+ Create skill**, then select **Upload a skill**.
 
-The skill's frontmatter uses only `name` and `description`, which uploads accept. The name is under the 64-character limit and the description under the 200-character limit.
+The skill's frontmatter uses only `name` and `description`, which uploads accept. The name is under the 64-character limit and the description under the 1,024-character limit.
 
 ### Use it
 

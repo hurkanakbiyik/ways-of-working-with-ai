@@ -6,7 +6,7 @@ It is the engineering solutions layer of the [way of working](../../WAY-OF-WORKI
 
 ## The problem
 
-An RFC was always my main way to decide on an engineering solution before I start any work, and it is what I push as a leader to my teams as well. So nothing here is really new: the RFC is not a new idea. It is shaped for agents, to reduce the slop and to make sure engineers sign the solution.
+An RFC was always my main way to decide on an engineering solution before I start any work, and it is what I push as a leader to my teams as well. So nothing here is really new. It is shaped for agents, to reduce the slop and to make sure engineers sign the solution.
 
 ## What I built
 
