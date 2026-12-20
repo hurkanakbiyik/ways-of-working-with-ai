@@ -1,6 +1,6 @@
 # RFC-[NNN]: [Title]
 
-> **Audience note:** this doc goes to both engineering and product. Keep the Summary, Problem, and Recommendation sections readable without a technical background. Detailed Design can go as deep as it needs to. Where you're not sure, write `[NEEDS CLARIFICATION: your question (owner: name)]` instead of guessing. Every number (effort, running cost, performance, scale) says where it comes from.
+> **Audience note:** this doc goes to both engineering and product. Keep the Summary, Problem, and Recommendation sections readable without a technical background. Detailed Design can go as deep as it needs to. Where you're not sure, write `[NEEDS CLARIFICATION: your question (owner: name)]` instead of guessing. Every number (running cost, performance, scale) says where it comes from.
 
 **Author(s):**
 **Status:** Draft / In Review / Accepted / Rejected / Superseded
@@ -93,7 +93,6 @@ sequenceDiagram
 -
 
 **Requirement coverage:** Meets: [FR IDs] Partly meets: [FR IDs, and what is missing] Drops: [FR IDs]
-**Effort:** [rough estimate, and who estimated it or what it is based on]
 **Running cost:** [money and people time per month once live, with its basis]
 **Risk:** Low / Medium / High, and why
 **Reversibility:** Easy / Hard to undo later, and what undoing it would take
@@ -111,7 +110,6 @@ sequenceDiagram
 -
 
 **Requirement coverage:**
-**Effort:**
 **Running cost:**
 **Risk:**
 **Reversibility:**
@@ -122,12 +120,12 @@ sequenceDiagram
 
 ### Comparison
 
-| Approach | Pros | Cons | Coverage | Effort | Running cost | Risk | Reversibility |
-|---|---|---|---|---|---|---|---|
-| Option 0: Do nothing | | | | | | | |
-| Option A | | | | | | | |
-| Option B | | | | | | | |
-| Option C | | | | | | | |
+| Approach | Pros | Cons | Coverage | Running cost | Risk | Reversibility |
+|---|---|---|---|---|---|---|
+| Option 0: Do nothing | | | | | | |
+| Option A | | | | | | |
+| Option B | | | | | | |
+| Option C | | | | | | |
 
 ## 8. Recommendation
 

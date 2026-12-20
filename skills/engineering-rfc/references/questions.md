@@ -64,13 +64,12 @@ Questions for each section of the template. Ask one at a time. Each question com
 - "Would a reasonable team pick this option? If not, what is the real alternative?" Why the reviewers need this: a straw option makes the comparison worthless.
 - "What happens if we build nothing: what does the problem keep costing, and which requirements stay unmet?" Why the reviewers need this: do nothing is the baseline every option must beat.
 - "Which spec requirements does this option meet, partly meet or drop?" Why the reviewers need this: an option that drops a P1 requirement changes the spec.
-- "What is the effort, who estimated it, and based on what?" Why the reviewers need this: they plan with it.
 - "What does it cost each month once live, in money and in people time? Where is that number from?" Why the reviewers need this: the cheapest build can be the most expensive to run.
 - "What is the worst case, how likely is it, and why?" Why the reviewers need this: a risk without a reason cannot be weighed.
 - "If we choose this and are wrong, what does undoing it take?" Why the reviewers need this: an easy-to-undo option can be chosen with less proof.
 
-**Strong:** "Effort: 3 weeks for 2 engineers, team estimate from a task breakdown on 2026-11-12. Running cost: no new license; about 2 hours a month of on-call time, based on the current integration server."
-**Weak:** "Effort: medium." "Running cost: negligible." "Risk: low." "Option B: rewrite the catalog." (nobody would pick it)
+**Strong:** "Running cost: no new license; about 2 hours a month of on-call time, based on the current integration server."
+**Weak:** "Running cost: negligible." "Risk: low." "Option B: rewrite the catalog." (nobody would pick it)
 
 ## 8. Recommendation
 
@@ -78,7 +77,7 @@ Questions for each section of the template. Ask one at a time. Each question com
 - "What does the recommended option cost us: which trade-offs, which partly met requirements, what running cost?" Why the reviewers need this: a recommendation that admits its costs is the one they trust.
 - "What would make it the wrong choice?" Why the reviewers need this: they know what to watch after the decision.
 
-**Strong:** "Option A. It fits the appetite and needs no new service. It accepts up to 5 minutes of delay and more read calls on the catalog."
+**Strong:** "Option A. It meets every requirement and needs no new service. It accepts up to 5 minutes of delay and more read calls on the catalog."
 **Weak:** "Option A, because it is the best." "Option A is simpler." (than what, in what?)
 
 ## 9. Detailed Design

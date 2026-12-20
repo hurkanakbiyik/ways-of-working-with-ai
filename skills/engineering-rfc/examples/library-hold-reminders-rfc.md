@@ -13,7 +13,7 @@
 
 ## 1. Summary
 
-The product spec asks for reminders that tell library members when a hold is ready and again 2 days before it expires, by email and in the member app, plus a daily call list for staff. Today the library catalog sends one email and nothing else. This RFC compares two ways to build it: a scheduled job that checks the catalog every 5 minutes, and a new service that reacts to messages the catalog sends when a hold changes. It recommends the scheduled job: it covers every requirement, fits the six-week appetite and adds no new system. It costs up to 5 minutes of delay and more read traffic on the catalog. The approvers are asked to choose one option.
+The product spec asks for reminders that tell library members when a hold is ready and again 2 days before it expires, by email and in the member app, plus a daily call list for staff. Today the library catalog sends one email and nothing else. This RFC compares two ways to build it: a scheduled job that checks the catalog every 5 minutes, and a new service that reacts to messages the catalog sends when a hold changes. It recommends the scheduled job: it covers every requirement, adds no new system and is easy to undo. It costs up to 5 minutes of delay and more read traffic on the catalog. The approvers are asked to choose one option.
 
 ## 2. Problem & Context
 
@@ -85,7 +85,6 @@ sequenceDiagram
 - **Pros:** no new system: it runs where three of our jobs already run. The catalog does not change. A missed run is caught by the next one.
 - **Cons:** up to 5 minutes of delay before a message goes out. It reads the catalog every 5 minutes even when nothing changed. It gives no events that other library messages could reuse later.
 - **Requirement coverage:** Meets: FR-001 to FR-008, with FR-008 as answered in Q4. Partly meets: none. Drops: none.
-- **Effort:** 3 weeks for 2 engineers, plus 1 week of app team work for the channel setting (team estimate from a task breakdown, 2026-11-12; app tech lead).
 - **Running cost:** no new license or server. About 2 hours a month of on-call time, based on the three jobs on the same server (ops log, last 6 months). Mail and push fit the current plans (communications lead, app tech lead).
 - **Risk:** Low. Each run makes 4 read calls (three hold queries, which return member settings with each hold, and one calendar query), far under the limit of 10 a second, and a failed run is retried 5 minutes later.
 - **Reversibility:** Easy. A configuration flag stops the job, and the catalog's own ready email can be turned back on in its admin settings.
@@ -113,22 +112,21 @@ sequenceDiagram
 - **Pros:** messages go out within seconds of the change. No reads on the catalog when nothing changed.
 - **Cons:** a new service and a new queue to run, secure and watch; the team has not run a queue in production. The catalog's call is untested by us and has no retry, so the nightly check job is needed anyway.
 - **Requirement coverage:** Meets: FR-002 to FR-008, with FR-008 as answered in Q4. Partly meets: FR-001, because a lost catalog call is caught only by the nightly check, hours late. Drops: none.
-- **Effort:** 5 weeks for 2 engineers, plus a 3-day test of the catalog's call and 1 week of app team work (same task breakdown, 2026-11-12).
 - **Running cost:** about $150 a month for hosting the service and queue ([price calculator export](https://example.org/costs/option-b)), plus about 6 hours a month of on-call time, based on the app team's similar service (app tech lead).
 - **Risk:** Medium. The catalog's call is unverified, and the team has no production experience with a queue.
 - **Reversibility:** Hard. Stopping it is quick, but removing the service, the queue and the catalog's call setup is a project of its own.
 
 ### Comparison
 
-| Approach | Pros | Cons | Coverage | Effort | Running cost | Risk | Reversibility |
-|---|---|---|---|---|---|---|---|
-| Option 0: Do nothing | No work | Problem stays | Partly FR-001 | None | ~1,900 expired holds a month, ~20 staff hours a week | No new risk | Easy |
-| Option A: Scheduled job | No new system | Up to 5 min delay | All 8 | 6 engineer-weeks + 1 app week | ~2 on-call hours a month | Low | Easy |
-| Option B: Event-driven service | Seconds, no idle reads | New service and queue | 7 of 8; FR-001 partly when a call is lost | 10 engineer-weeks + 3-day test + 1 app week | ~$150 + ~6 on-call hours a month | Medium | Hard |
+| Approach | Pros | Cons | Coverage | Running cost | Risk | Reversibility |
+|---|---|---|---|---|---|---|
+| Option 0: Do nothing | No work | Problem stays | Partly FR-001 | ~1,900 expired holds a month, ~20 staff hours a week | No new risk | Easy |
+| Option A: Scheduled job | No new system | Up to 5 min delay | All 8 | ~2 on-call hours a month | Low | Easy |
+| Option B: Event-driven service | Seconds, no idle reads | New service and queue | 7 of 8; FR-001 partly when a call is lost | ~$150 + ~6 on-call hours a month | Medium | Hard |
 
 ## 8. Recommendation
 
-Option A, the scheduled job. It meets all eight requirements, where Option B only partly meets FR-001, fits the six-week appetite with room to spare, adds no new system, and is easy to undo. The costs we accept: up to 5 minutes of delay, which is still inside the 15-minute limit in FR-001; read calls on the catalog every 5 minutes; and no events for other messages, so a future notification platform would start again from something like Option B. It would be the wrong choice if the catalog's read API loses the date filter or its limit drops in the vendor's next upgrade (see the open question in section 11; until then, a test against the vendor's sandbox runs on every build).
+Option A, the scheduled job. It meets all eight requirements, where Option B only partly meets FR-001. It adds no new system, costs about 2 on-call hours a month against Option B's $150 and 6 hours, carries low risk, and is easy to undo. The costs we accept: up to 5 minutes of delay, which is still inside the 15-minute limit in FR-001; read calls on the catalog every 5 minutes; and no events for other messages, so a future notification platform would start again from something like Option B. It would be the wrong choice if the catalog's read API loses the date filter or its limit drops in the vendor's next upgrade (see the open question in section 11; until then, a test against the vendor's sandbox runs on every build).
 
 ## 9. Detailed Design (Recommended Option)
 

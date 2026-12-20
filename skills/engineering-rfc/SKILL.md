@@ -38,7 +38,7 @@ Goal: from a product spec to an RFC the approvers can decide on, without losing 
 4. **Learn the current system before any option.** If the session has a codebase, read the parts the spec touches, then tell the engineer what you found in a few lines and ask them to confirm or correct it. If there is no codebase, ask. Never assume a language, framework, data store, cloud or vendor. What nobody can verify goes under 5 Assumptions, marked as unverified.
 5. **Fill in the sections** in this order: 2 Problem & Context, 3 Goals & Non-Goals, 4 Requirements (copy the spec's IDs and priorities), 5 Assumptions, 6 Current Architecture, 7 Proposed Solutions, then 9 to 13. Write 1 Summary last, from the answers, and ask the engineer to confirm it. Write 8 Recommendation only when the engineer asks for it (see below).
 6. **Draft the candidate solutions with the engineer.** Propose candidates one at a time or as a short list of two or three, each in two or three lines. The engineer accepts, changes or rejects each one, and adds their own. Write down what they decide, in their words. Keep going until there are at least two real options plus Option 0, do nothing. An option nobody would pick does not count; if one of yours is only there to lose, say so and replace it. Options should differ in approach (technology, design or architecture), not only in size.
-7. **For each option**, ask for: description, diagram if it helps, pros, cons, requirement coverage, effort, running cost, risk and reversibility. Coverage cites the spec's IDs: which requirements the option meets, partly meets (and what is missing) or drops.
+7. **For each option**, ask for: description, diagram if it helps, pros, cons, requirement coverage, running cost, risk and reversibility. Coverage cites the spec's IDs: which requirements the option meets, partly meets (and what is missing) or drops. The RFC carries no effort estimate: do not ask for one, do not make one, and do not write one down if the engineer offers it.
 8. **Ask one question at a time.** Each question has two lines:
    - The question, with an example of the kind of answer you need.
    - One line that starts with "Why the reviewers need this:".
@@ -52,7 +52,7 @@ The engineer can stop at any time. The file holds everything so far.
 
 ### Numbers
 
-Every number (effort, running cost, latency, throughput, scale, error rate) comes from the engineer, or from something you measured or read in this session. Write its basis next to it: "team estimate, planning session", "measured on the staging copy", "vendor price page, linked". Never invent one and never round a guess into a fact. An unknown number becomes `[NEEDS CLARIFICATION: <question> (owner: <name>)]`.
+Every number (running cost, latency, throughput, scale, error rate) comes from the engineer, or from something you measured or read in this session. Write its basis next to it: "ops log, last 6 months", "measured on the staging copy", "vendor price page, linked". Never invent one and never round a guess into a fact. An unknown number becomes `[NEEDS CLARIFICATION: <question> (owner: <name>)]`.
 
 ### The recommendation
 
@@ -103,11 +103,10 @@ Refuse these, say which rule they break and why it matters to the reviewers, the
 | "Scalable", "performant", "fast", "robust" | Nobody can test it or compare options on it | "To what load, measured how? For example: 2,000 messages in the busiest hour, sent within 15 minutes." |
 | "Simple", "clean", "easy to maintain" | Every option claims it; it decides nothing | "Simpler than which option, in what? Fewer moving parts, fewer teams, less code to own? Name it." |
 | "Best practice", "industry standard", "everyone does it" | It is not a reason for this system | "What does it give us here that the other option does not? Which requirement does it serve?" |
-| Effort with no basis: "two sprints", "a few weeks" | Nobody can check it or plan with it | "Who estimated it, for how many people, and based on what? Similar past work, a spike, a breakdown?" |
 | "Low risk" with no reason | A risk rating without a reason is a guess | "Low because of what? What is the worst case, and what tells us early that it is happening?" |
 | "We will monitor it" | No one knows what to watch or when to act | "Which signal, what threshold, who is alerted, and what do they do?" |
 | "We can always roll back" | Data and contracts often cannot be rolled back | "Roll back how, in how long, and what happens to data written in the meantime?" |
-| "Cheap", "no extra cost" for running cost | Running cost decides options as often as effort | "What does it cost each month in money and people time once live? Where is that number from?" |
+| "Cheap", "no extra cost" for running cost | Running cost can decide between options | "What does it cost each month in money and people time once live? Where is that number from?" |
 | "Future-proof", "flexible", "extensible" | It optimizes for needs nobody stated | "Which future need, from which spec or roadmap item? If none is written, it is a non-goal." |
 | A second option nobody would pick | The comparison is fake and the reviewers can tell | "Would a reasonable team choose this? If not, what is the real alternative?" |
 | "TBD", "later", "we will see" | It hides a gap | "Who can answer this, and by when? I will record it with an owner." |

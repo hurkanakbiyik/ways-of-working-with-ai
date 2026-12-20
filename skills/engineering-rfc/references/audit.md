@@ -19,8 +19,8 @@ All of these must be Clear for "ready for review".
 | Goals | 3 Goals & Non-Goals | Goals can be checked. Non-goals are listed. |
 | Requirements | 4.1, 4.2 | Functional requirements carry the spec's IDs and priorities. Each one traces to the spec. Non-functional requirements use numbers, not adjectives. |
 | Current system | 6 Current Architecture | Describes what exists today and says how it is known (code, logs, docs, a person). If there is a diagram, it matches the text. |
-| Options | 7 Proposed Solutions | At least two real options, plus do nothing as the baseline. Options differ in approach, not only in size. Each has a description, pros, cons, requirement coverage by ID, effort with its basis, running cost with its basis, risk with a reason, and reversibility. Each diagram matches its text. |
-| Comparison | 7 Comparison | Every option is in the table, including do nothing, with coverage, effort, running cost, risk and reversibility. The table agrees with the option sections. |
+| Options | 7 Proposed Solutions | At least two real options, plus do nothing as the baseline. Options differ in approach, not only in size. Each has a description, pros, cons, requirement coverage by ID, running cost with its basis, risk with a reason, and reversibility. Each diagram matches its text. |
+| Comparison | 7 Comparison | Every option is in the table, including do nothing, with coverage, running cost, risk and reversibility. The table agrees with the option sections. |
 | Recommendation | 8 Recommendation | Names one option and why, in plain words. Names its costs: accepted trade-offs, partly met or dropped requirements, running cost. |
 | Design | 9 Detailed Design | Data changes, interface or contract changes, and a migration path for the recommended option. If there is a diagram, it matches the text. Says whether the architecture changes, and so whether an ADR is needed, with the reason. |
 | Rollout and rollback | 13 Rollout & Rollback Plan | Phases with scope. A rollback that says how, how fast, and what happens to data written meanwhile. A first cut of the work split, with what blocks what. |
@@ -54,7 +54,7 @@ Quote any passage that has one of these. The first seven must always be flagged 
 6. An open question without an owner.
 7. A diagram that does not match the text: a component, call or data store in one and not the other.
 8. "Best practice" or "industry standard" used as the reason.
-9. Effort with no basis, or risk with no reason.
+9. Risk with no reason.
 10. "We will monitor it" with no signal, threshold or person named.
 11. A technology named as if it were already decided, when nobody chose it and the current system does not use it.
 12. TBD, later, etc., as needed, where possible.

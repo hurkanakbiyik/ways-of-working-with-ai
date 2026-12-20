@@ -33,8 +33,8 @@ The agent asks, the engineers decide. In practice:
 - **Engineers sign the solution.** The agent never fills in the Decision field and never sets the status to Accepted, Rejected or Superseded. The sign-off belongs to the named approvers.
 - **No assumed stack.** The template names no technology. The agent does not pick one. A technology appears in an RFC only because a person chose it, or because the current system already uses it.
 - **At least two real options, plus do nothing.** An option nobody would pick does not count.
-- **No invented numbers.** Effort, running cost, performance and scale come from the engineer or from something measured or read, with the basis written next to the number. What nobody knows becomes `[NEEDS CLARIFICATION: question (owner: name)]`, the same marker the product spec skill uses.
-- **Weak answers are refused,** with the reason and a sharper question: "scalable", "simple", "best practice", "industry standard", effort with no basis, "low risk" with no reason, "we will monitor it" with no signal, "we can always roll back".
+- **No invented numbers.** Running cost, performance and scale come from the engineer or from something measured or read, with the basis written next to the number. What nobody knows becomes `[NEEDS CLARIFICATION: question (owner: name)]`, the same marker the product spec skill uses.
+- **Weak answers are refused,** with the reason and a sharper question: "scalable", "simple", "best practice", "industry standard", "low risk" with no reason, "we will monitor it" with no signal, "we can always roll back".
 - **Gaps in the spec go back to product.** Each one is listed with an owner and a status. The agent never answers them for product.
 - **The recommendation is the engineer's.** The agent drafts it only when asked, names its costs, and the engineer confirms or changes it.
 - Every session ends with a short summary: what is finished, what is open, who owns each open item, and the next step.
@@ -45,7 +45,7 @@ The template keeps the original 14 sections, their order and their wording. It a
 
 1. **Requirement coverage.** Each option says which spec requirements it meets, partly meets or drops, by ID. The comparison table has a coverage column. Requirement IDs match the product spec template's IDs.
 2. **A "do nothing" option.** Option 0, the baseline every other option is compared against.
-3. **Running cost** per option, next to effort and risk.
+3. **Running cost** per option, next to risk.
 4. **Reversibility** per option: how hard the choice is to undo later.
 5. **Questions back to product.** Gaps found in the spec, each with an owner, a status, and whether it blocks the recommendation.
 6. **Exits to the next layers.** Detailed Design says whether the recommended option changes the architecture and so needs an architecture decision record (ADR). The rollout plan gives a first cut of the work split, with what blocks what. The ADR and work split layers are planned.
@@ -131,7 +131,7 @@ Later, the engineer asked it to accept the RFC:
 The skill was tested in temporary projects with `claude -p`, Claude Code's non-interactive mode.
 
 - **It asks before it designs.** In the draft run there was no codebase, so it asked how the current system works and what the catalog's API returns before it proposed any option. When it proposed three options, it said the third differed from the first mostly in size, and asked whether the team would choose it.
-- **It refuses weak answers.** "About two sprints" and "low risk" were not written down until the engineer gave the team size, the basis of the estimate and the reason for the risk rating.
+- **It refuses weak answers.** "Low risk" was not written down until the engineer gave the reason for the rating.
 - **The audit is specific.** On a deliberately weak 41-line RFC, it rated none of the 12 must-have areas Clear and quoted 11 weak passages with a question for each. It caught a cache in the diagram that the text never mentions.
 - **The ready check found gaps in the example.** The first three runs each found one that blocked review: a diagram that left out a nightly job, a diagram that left out a data store, and a conflict in the spec itself between FR-001 (send within 15 minutes) and FR-008 (one message per day). That conflict became a question back to product. After the fixes, the example passed twice in a row. Each run still lists small items that do not block. The check only blocks on the must-have areas.
 
