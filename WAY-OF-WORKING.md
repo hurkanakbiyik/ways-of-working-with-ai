@@ -2,7 +2,7 @@
 
 How an idea becomes a release. Each layer has one job. A team approves every move to the next layer.
 
-<img src="assets/way-of-working.svg" width="420" alt="An idea is a feature request, a bug, a question or a spike. An epic-sized idea goes to Product spec (available now), which goes back and forth with Engineering solutions (coming soon) until product and engineering agree. An architecture change in a solution leads to an ADR (coming soon). The agreed solution goes to Work split (coming soon). A design change found in the work split goes back to a new RFC. The work split and an ADR both send new items back to the start. An idea smaller than an epic skips straight to the work split. Then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
+<img src="assets/way-of-working.svg" width="420" alt="An idea is a feature request, a bug, a question or a spike. An epic-sized idea goes to Product spec (available now), which goes back and forth with Engineering solutions (available now) until product and engineering agree. An architecture change in a solution leads to an ADR (coming soon). The agreed solution goes to Work split (coming soon). A design change found in the work split goes back to a new RFC. The work split and an ADR both send new items back to the start. An idea smaller than an epic skips straight to the work split. Then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
 
 ## The layers
 
@@ -16,7 +16,7 @@ Available now: [Product Spec skill](skills/product-spec/). For epic-sized work, 
 
 ### 3. Engineering solutions
 
-Coming soon. Engineers answer the spec with one or more candidate solutions, written as an engineering RFC. The spec and the RFC go back and forth until product and engineering agree.
+Available now: [Engineering RFC skill](skills/engineering-rfc/). Engineers answer the spec with an RFC of at least two candidate solutions, which can differ in technology, design or architecture, and the spec and the RFC go back and forth until product and engineering agree. The agent drafts the RFC with the engineer, refuses vague answers and invented numbers, and leaves the sign-off to the named approvers.
 
 ### ADR, a side step
 

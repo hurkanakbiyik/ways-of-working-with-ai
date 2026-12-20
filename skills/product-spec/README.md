@@ -4,7 +4,7 @@ A skill that helps product people write a product spec engineers and coding agen
 
 It works at epic level. A spec covers one whole idea, a big piece of work that agents and engineers can deliver from, not one task. It still works on a single user story. For work smaller than an epic (a bug, a small feature or a spike), a full spec may be more than it needs. The interview says so early and lets you choose a short spec or an audit of the story. A skill that splits work into smaller pieces is planned.
 
-It is the product spec layer of the [way of working](../../WAY-OF-WORKING.md): the spec says what and why, and engineering answers with the how.
+It is the product spec layer of the [way of working](../../WAY-OF-WORKING.md): the spec says what and why, and engineering answers with the how in an [engineering RFC](../engineering-rfc/).
 
 ## The problem
 

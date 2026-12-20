@@ -22,9 +22,9 @@ Everything here serves one rule: **the agent asks, and I decide.** That means to
 
 ## The way of working
 
-How an idea becomes a release, one layer at a time. An idea can be a feature request, a bug, a question or a spike. Epic-sized work gets a product spec, an engineering RFC, and a work split into chunks; smaller work goes straight to the split. Only the product spec is available now. A team approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
+How an idea becomes a release, one layer at a time. An idea can be a feature request, a bug, a question or a spike. Epic-sized work gets a product spec, an engineering RFC, and a work split into chunks; smaller work goes straight to the split. The product spec and the engineering RFC are available now. A team approves every move to the next layer. See [The way of working](WAY-OF-WORKING.md) for what each layer does.
 
-<img src="assets/way-of-working.svg" width="420" alt="An idea is a feature request, a bug, a question or a spike. An epic-sized idea goes to Product spec (available now), which goes back and forth with Engineering solutions (coming soon) until product and engineering agree. An architecture change in a solution leads to an ADR (coming soon). The agreed solution goes to Work split (coming soon). A design change found in the work split goes back to a new RFC. The work split and an ADR both send new items back to the start. An idea smaller than an epic skips straight to the work split. Then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
+<img src="assets/way-of-working.svg" width="420" alt="An idea is a feature request, a bug, a question or a spike. An epic-sized idea goes to Product spec (available now), which goes back and forth with Engineering solutions (available now) until product and engineering agree. An architecture change in a solution leads to an ADR (coming soon). The agreed solution goes to Work split (coming soon). A design change found in the work split goes back to a new RFC. The work split and an ADR both send new items back to the start. An idea smaller than an epic skips straight to the work split. Then a step marked with a question mark (coming soon), then Deployment. A team approves every move to the next layer.">
 
 ## How entries work
 
@@ -41,7 +41,7 @@ Each entry stands on its own, so you can copy one without the rest.
 
 | Category | What belongs there | Entries |
 |----------|--------------------|---------|
-| [Skills](skills/) | Skills an agent can load for one kind of task | [Product Spec](skills/product-spec/): interviews you from an idea to a product spec for an epic that engineers and agents can build from, audits any spec, PRD or user story, and checks if it is ready for engineering |
+| [Skills](skills/) | Skills an agent can load for one kind of task | [Product Spec](skills/product-spec/): interviews you from an idea to a product spec for an epic that engineers and agents can build from, audits any spec, PRD or user story, and checks if it is ready for engineering. [Engineering RFC](skills/engineering-rfc/): drafts an engineering RFC with you that answers a product spec with real candidate solutions, audits any RFC or design doc, and checks if it is ready for review |
 | [Plugins](plugins/) | Bundles of commands, hooks, skills or agents | [Result Cards](plugins/result-cards/): every finished reply ends with what is done, what is missing and what actions to do, drawn as three colored boxes in the terminal |
 | [Tools](tools/) | Programs and hooks that run next to an agent | [Decision Island](tools/decision-island/): the agent's questions and permission prompts as buttons under the MacBook notch |
 | [Harnesses](harnesses/) | Setups that run, supervise and check agents | None yet |

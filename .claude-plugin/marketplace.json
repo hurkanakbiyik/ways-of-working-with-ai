@@ -19,6 +19,15 @@
       "skills": [
         "."
       ]
+    },
+    {
+      "name": "engineering-rfc",
+      "source": "./skills/engineering-rfc",
+      "description": "Drafts an engineering RFC with you that answers a product spec with real candidate solutions, audits any RFC or design doc, and checks if it is ready for review",
+      "category": "productivity",
+      "skills": [
+        "."
+      ]
     }
   ]
 }
