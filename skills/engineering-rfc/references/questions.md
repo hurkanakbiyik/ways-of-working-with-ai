@@ -1,6 +1,6 @@
 # Question bank
 
-Questions for each section of the template. Ask one at a time. Each question comes with the line to say about why the reviewers need it. The strong and weak answers show what to accept and what to refuse. The examples come from an invented library feature; they show the shape of an answer, not a stack to use.
+Questions for each section of the template. Ask one per turn and wait for the answer before you ask the next; never send a section's questions together. Each question comes with the line to say about why the reviewers need it. The strong and weak answers show what to accept and what to refuse. The examples come from an invented library feature; they show the shape of an answer, not a stack to use.
 
 ## Before any option: the spec
 
@@ -10,7 +10,8 @@ Questions for each section of the template. Ask one at a time. Each question com
 ## Before any option: the current system
 
 - (With a codebase) "I read <files>. The current flow is <three lines>. Is that right, and is anything missing?" Why the reviewers need this: every option is a change to what exists.
-- (Without a codebase) "What does the system do today for this flow, step by step? Which parts does your team own?" Why the reviewers need this: they cannot judge a change without knowing the start.
+- (Without a codebase) "What does the system do today for this flow, step by step?" Why the reviewers need this: they cannot judge a change without knowing the start.
+- "Which parts of that flow does your team own?" Why the reviewers need this: a change to another team's part needs that team.
 - "What can we verify, and what are we taking on trust?" Why the reviewers need this: unverified facts go under Assumptions, where they can be challenged.
 
 **Strong:** "The catalog marks holds ready and sends one email through the communications team's mail service. Confirmed in the integration code and with the communications lead."
@@ -60,7 +61,7 @@ Questions for each section of the template. Ask one at a time. Each question com
 
 ## 7. Proposed Solutions
 
-- "Here are two or three candidates, in two lines each. Which would you keep, change or drop? What would you add?" Why the reviewers need this: they want real alternatives, chosen by the team.
+- "Here are two or three candidates, in two lines each. Which would you keep, change, drop or add?" Why the reviewers need this: they want real alternatives, chosen by the team.
 - "Would a reasonable team pick this option? If not, what is the real alternative?" Why the reviewers need this: a straw option makes the comparison worthless.
 - "What happens if we build nothing: what does the problem keep costing, and which requirements stay unmet?" Why the reviewers need this: do nothing is the baseline every option must beat.
 - "Which spec requirements does this option meet, partly meet or drop?" Why the reviewers need this: an option that drops a P1 requirement changes the spec.

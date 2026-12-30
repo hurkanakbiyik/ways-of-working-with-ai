@@ -22,7 +22,7 @@ One skill folder with a template, the instructions for the agent, two references
 
 ### Three modes
 
-- **Draft.** From a product spec to an RFC, in a conversation with the engineer. The agent reads the spec first and says what blocks engineering, if anything. It learns the current system before it proposes any option: it reads the codebase when there is one and asks you to confirm what it found, or it asks you. Then it proposes candidate solutions, and you accept, change or reject each one and add your own. It asks one question at a time and writes the RFC file after every answer.
+- **Draft.** From a product spec to an RFC, in a conversation with the engineer. The agent reads the spec first and says what blocks engineering, if anything. It learns the current system before it proposes any option: it reads the codebase when there is one and asks you to confirm what it found, or it asks you. Then it proposes candidate solutions, and you accept, change or reject each one and add your own. It asks where to save the RFC before it writes any file. It asks one question at a time and writes the RFC file after every answer.
 - **Audit.** Give it any RFC or design document, in any format. It marks each area Clear, Partial or Missing and quotes each weak passage with the one question that would fix it. It flags a single option, adjectives where numbers belong, a recommendation with no cost, requirements that do not trace to the spec, no rollback, open questions with no owner, and a diagram that does not match the text. It does not rewrite the RFC.
 - **Ready for review check.** "Ready for review" only when every must-have area is Clear, no `[NEEDS CLARIFICATION]` is left in a must-have section, and the reviewers and approvers are named.
 

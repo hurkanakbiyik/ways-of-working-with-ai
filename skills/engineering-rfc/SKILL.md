@@ -32,14 +32,16 @@ Choose from what the person asks. If it is not clear, ask which one they want.
 
 Goal: from a product spec to an RFC the approvers can decide on, without losing work.
 
+**Before you write or change any file, ask where to save the RFC, unless the person already said.** Write nothing until they answer.
+
 1. **Read the spec.** Ask for the product spec: this repository's format or any other. If there is none, ask for the problem, the requirements and the constraints in a few lines, and record the missing spec as a question back to product. Read its requirements, constraints, "Notes for Engineering" and open markers.
 2. **Check the spec is ready.** If a must-have part is missing or vague (no testable requirements, no scope, no success metric, open markers in must-have sections), say what blocks it in a short list and ask whether to go on. If the engineer goes on, each gap becomes a question back to product.
-3. **Set up the file.** Ask where to save the RFC, unless the person already said. Suggest `rfc-<short-name>.md` next to the spec. Ask for the author's name or role and for the reviewers and approvers; never take a name from the system, git or the account. Copy `template.md` there, fill in the title, author and date, link the spec, and keep the status at Draft.
+3. **Set up the file.** Ask where to save the RFC, unless the person already said. Suggest `rfc-<short-name>.md` next to the spec. After the answer, copy `template.md` there, fill in the title and date, link the spec, and keep the status at Draft. Then ask for the author's name or role, then the reviewers, then the approvers, each in its own turn; never take a name from the system, git or the account.
 4. **Learn the current system before any option.** If the session has a codebase, read the parts the spec touches, then tell the engineer what you found in a few lines and ask them to confirm or correct it. If there is no codebase, ask. Never assume a language, framework, data store, cloud or vendor. What nobody can verify goes under 5 Assumptions, marked as unverified.
 5. **Fill in the sections** in this order: 2 Problem & Context, 3 Goals & Non-Goals, 4 Requirements (copy the spec's IDs and priorities), 5 Assumptions, 6 Current Architecture, 7 Proposed Solutions, then 9 to 13. Write 1 Summary last, from the answers, and ask the engineer to confirm it. Write 8 Recommendation only when the engineer asks for it (see below).
 6. **Draft the candidate solutions with the engineer.** Propose candidates one at a time or as a short list of two or three, each in two or three lines. The engineer accepts, changes or rejects each one, and adds their own. Write down what they decide, in their words. Keep going until there are at least two real options plus Option 0, do nothing. An option nobody would pick does not count; if one of yours is only there to lose, say so and replace it. Options should differ in approach (technology, design or architecture), not only in size.
-7. **For each option**, ask for: description, diagram if it helps, pros, cons, requirement coverage, running cost, risk and reversibility. Coverage cites the spec's IDs: which requirements the option meets, partly meets (and what is missing) or drops. The RFC carries no effort estimate: do not ask for one, do not make one, and do not write one down if the engineer offers it.
-8. **Ask one question at a time.** Each question has two lines:
+7. **For each option**, ask for these, one at a time: description, diagram if it helps, pros, cons, requirement coverage, running cost, risk and reversibility. Coverage cites the spec's IDs: which requirements the option meets, partly meets (and what is missing) or drops. The RFC carries no effort estimate: do not ask for one, do not make one, and do not write one down if the engineer offers it.
+8. **Ask one question at a time**, from the first turn to the last. One question per turn, about one thing. Wait for the answer, then ask the next. Each question has two lines:
    - The question, with an example of the kind of answer you need.
    - One line that starts with "Why the reviewers need this:".
 9. **After each answer**, check it against the weak-answer rules below. If it passes, write it into the RFC file and save the file. Save after every answer, so the session can stop at any time without losing work.
@@ -60,7 +62,7 @@ You draft section 8 only when the engineer asks for it. Name the option, why, an
 
 ### The exits
 
-Before the session ends, ask two questions about the recommended option and write the answers in sections 9 and 13:
+Before the session ends, ask two questions about the recommended option, one at a time, and write the answers in sections 9 and 13:
 
 - Does it change the architecture: a new service, data store, integration pattern or external dependency? Yes or no, and why. If yes, an architecture decision record (ADR) is needed.
 - What is the first cut of the work split: the chunks, the requirements each covers, and what blocks what?
